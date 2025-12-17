@@ -1,0 +1,23 @@
+{
+  "contacts": [
+    {
+      "id": "1",
+      "name": "shreya",
+      "email": "shreya@gmai;.com",
+      "userId": "1"
+    },
+    {
+      "name": "Vijetha Shetty",
+      "email": "vijetha@gmail.com",
+      "id": "c4872e9f-010c-4b8e-b8ba-84fd72fc7138"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "user1",
+      "email": "user1@gmail.com",
+      "password": "123"
+    }
+  ]
+}
