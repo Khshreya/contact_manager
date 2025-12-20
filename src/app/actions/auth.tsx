@@ -1,11 +1,11 @@
 "use server";
 
 import { prisma } from "@/app/_lib/prisma";
-import { redirect } from "next/navigation";
 import { setSession, deleteSession } from "../_lib/session";
 
 export type AuthState = {
-  error?: string;
+  error: string;
+  success: boolean;
 };
 
 /* ===================== LOGIN ===================== */
@@ -21,7 +21,10 @@ export const loginAction = async (
   });
 
   if (!user) {
-    return { error: "Invalid email or password" };
+    return {
+      error: "Invalid email or password",
+      success: false,
+    };
   }
 
   await setSession({
@@ -30,7 +33,11 @@ export const loginAction = async (
     email: user.email,
   });
 
-  redirect("/contact");
+  // ✅ return success, client handles redirect
+  return {
+    error: "",
+    success: true,
+  };
 };
 
 /* ===================== REGISTER ===================== */
@@ -47,24 +54,23 @@ export const registerAction = async (
   });
 
   if (existingUser) {
-    return { error: "User already exists" };
+    return {
+      error: "User already exists",
+      success: false,
+    };
   }
 
-  const user = await prisma.user.create({
+  await prisma.user.create({
     data: { name, email, password },
   });
 
-  await setSession({
-    id: user.id,
-    name: user.name,
-    email: user.email,
-  });
-
-  redirect("/login");
+  return {
+    error: "",
+    success: true,
+  };
 };
 
 /* ===================== LOGOUT ===================== */
 export const logoutAction = async () => {
   await deleteSession();
-  redirect("/login");
 };
