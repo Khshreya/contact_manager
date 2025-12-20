@@ -26,7 +26,7 @@ export default function RegisterForm() {
   //  Redirect after successful register
   useEffect(() => {
     if (state.success) {
-      router.push("/login");
+      router.push("/contact");
     }
   }, [state.success, router]);
 

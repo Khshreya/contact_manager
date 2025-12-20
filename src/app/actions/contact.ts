@@ -9,7 +9,7 @@ import { getSession } from "../_lib/session";
 export const createContactAction = async (formData: FormData) => {
   const user = await getSession();
 
-  // ✅ DO NOT THROW ERROR
+  //  DO NOT THROW ERROR
   if (!user) {
     redirect("/login"); // or return silently
   }
