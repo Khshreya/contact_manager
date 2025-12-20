@@ -1,3 +1,4 @@
+// app/actions/contact.ts
 "use server";
 
 import { prisma } from "../_lib/prisma";
@@ -9,12 +10,13 @@ import { getSession } from "../_lib/session";
 export const createContactAction = async (formData: FormData) => {
   const user = await getSession();
 
-  //  DO NOT THROW ERROR
+  // Do not throw custom error, just redirect if no session
   if (!user) {
-    redirect("/login"); // or return silently
+    redirect("/login");
   }
 
   await prisma.contact.create({
+    
     data: {
       name: formData.get("name") as string,
       email: formData.get("email") as string,
@@ -22,6 +24,7 @@ export const createContactAction = async (formData: FormData) => {
     },
   });
 
+  // Refresh contact page data and go back to /contact
   revalidatePath("/contact");
   redirect("/contact");
 };

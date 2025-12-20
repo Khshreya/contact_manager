@@ -33,7 +33,7 @@ export const loginAction = async (
     email: user.email,
   });
 
-  // ✅ return success, client handles redirect
+  //  return success, client handles redirect
   return {
     error: "",
     success: true,
@@ -60,8 +60,15 @@ export const registerAction = async (
     };
   }
 
-  await prisma.user.create({
+  const user = await prisma.user.create({
     data: { name, email, password },
+  });
+
+  // Set session so user is logged in immediately after registering
+  await setSession({
+    id: user.id,
+    name: user.name,
+    email: user.email,
   });
 
   return {
