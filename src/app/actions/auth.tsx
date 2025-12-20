@@ -4,8 +4,15 @@ import { prisma } from "@/app/_lib/prisma";
 import { redirect } from "next/navigation";
 import { setSession, deleteSession } from "../_lib/session";
 
+export type AuthState = {
+  error?: string;
+};
+
 /* ===================== LOGIN ===================== */
-export const loginAction = async (formData: FormData) => {
+export const loginAction = async (
+  prevState: AuthState,
+  formData: FormData
+): Promise<AuthState> => {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
@@ -14,7 +21,7 @@ export const loginAction = async (formData: FormData) => {
   });
 
   if (!user) {
-    throw new Error("Invalid email or password");
+    return { error: "Invalid email or password" };
   }
 
   await setSession({
@@ -27,7 +34,10 @@ export const loginAction = async (formData: FormData) => {
 };
 
 /* ===================== REGISTER ===================== */
-export const registerAction = async (formData: FormData) => {
+export const registerAction = async (
+  prevState: AuthState,
+  formData: FormData
+): Promise<AuthState> => {
   const name = formData.get("name") as string;
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
@@ -37,7 +47,7 @@ export const registerAction = async (formData: FormData) => {
   });
 
   if (existingUser) {
-    throw new Error("User already exists");
+    return { error: "User already exists" };
   }
 
   const user = await prisma.user.create({
